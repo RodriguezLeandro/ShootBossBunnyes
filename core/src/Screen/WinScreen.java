@@ -1,4 +1,5 @@
 package Screen;
+import Tools.NeonTheme;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
@@ -53,7 +54,7 @@ public class WinScreen implements Screen {
         table.top();
         table.setFillParent(true);
 
-        labelStyle = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
+        labelStyle = NeonTheme.menuStyle();
 
 
         youWinLabel = new Label("YOU WIN !!",labelStyle);
@@ -125,10 +126,10 @@ public class WinScreen implements Screen {
     public void render(float delta) {
 
         //Limpiamos la pantalla
-        Gdx.gl.glClearColor(0.51f, 0.51f, 0, 1);
+        Gdx.gl.glClearColor(0.043f, 0.008f, 0.129f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        stage.draw();
+        NeonTheme.drawBackground(stage); stage.draw();
     }
 
     @Override

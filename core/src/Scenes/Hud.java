@@ -20,6 +20,8 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.mygdx.megamangame.MegamanMainClass;
 
+import Tools.NeonTheme;
+
 /**
  * Created by Leandro on 04/01/2017.
  */
@@ -117,10 +119,10 @@ public class Hud {
         //Creamos un labelstyle, para luego ponerle fuente a las letras o tamaño.
         labelStyle = new Label.LabelStyle();
 
-        //Ponemos fuente del labelstyle.
-        labelStyle.font = new BitmapFont();
-        //Ponemos color del labelstyle.
-        labelStyle.fontColor = Color.WHITE;
+        //Ponemos fuente del labelstyle (compartida, filtrada).
+        labelStyle.font = NeonTheme.font();
+        //Ponemos color del labelstyle (cyan neón).
+        labelStyle.fontColor = NeonTheme.CYAN;
 
         //Creamos el label health.
         healthLabel = new Label("Health", labelStyle);
@@ -148,16 +150,12 @@ public class Hud {
         //por lo que dara la impresion de perder vida, aunque solo estemos sacando el knob.
 
 
-        //Aqui tengo que crear los textureRegion solicitados.
-        textureRegion = textureAtlas.findRegion("graybar");
+        //Fondo neón (marco cyan translúcido) para ambas barras.
+        progressBarStyleRed.background = NeonTheme.barTrack();
+        progressBarStyleBlue.background = NeonTheme.barTrack();
 
-        progressBarStyleRed.background = new TextureRegionDrawable(textureRegion);
-        progressBarStyleBlue.background = new TextureRegionDrawable(textureRegion);
-
-        textureRegion = textureAtlas.findRegion("redbar");
-
-        //Creamos un textureregiondrawable para modificar las propiedades del knob.
-        TextureRegionDrawable textureRegionDrawable = new TextureRegionDrawable(textureRegion);
+        //Relleno de vida: magenta neón.
+        TextureRegionDrawable textureRegionDrawable = NeonTheme.pinkFill();
 
         //Establecemos el tamaño del texturereciondrawable(future knob propery).
         textureRegionDrawable.setMinWidth(139);
@@ -166,10 +164,8 @@ public class Hud {
         //Creamos el knob con el tamaño especificado.
         progressBarStyleRed.knob = textureRegionDrawable;
 
-        textureRegion = textureAtlas.findRegion("bluebar");
-
-        //Creamos un knob diferente con el mismo tamaño pero azul.
-        textureRegionDrawable = new TextureRegionDrawable(textureRegion);
+        //Relleno de maná: cyan neón.
+        textureRegionDrawable = NeonTheme.cyanFill();
 
         textureRegionDrawable.setMinWidth(139);
         textureRegionDrawable.setMinHeight(29);
@@ -186,8 +182,19 @@ public class Hud {
         table.add(scoreLabel).expandX().pad(5);
         //Con row se crea una fila debajo de la anterior.
         table.row();
-        table.add(healthBarMegaman).expandX().pad(5);
-        table.add(manaBarMegaman).expandX().pad(5);
+        //Fijamos el tamaño de las barras al del relleno (139x29) para que a vida
+        //completa el color cubra todo el ancho y no sobresalga un hueco vacío.
+        //Cada barra va envuelta en un contenedor con marco neón alrededor.
+        Table healthFrame = new Table();
+        healthFrame.setBackground(NeonTheme.barFrame());
+        healthFrame.add(healthBarMegaman).size(139, 29).pad(3);
+
+        Table manaFrame = new Table();
+        manaFrame.setBackground(NeonTheme.barFrame());
+        manaFrame.add(manaBarMegaman).size(139, 29).pad(3);
+
+        table.add(healthFrame).pad(5);
+        table.add(manaFrame).pad(5);
         table.add(scoreNumberLabel).expandX().pad(5);
 
         //Añadimos la tabla al stage.
@@ -204,16 +211,13 @@ public class Hud {
 
         progressBarStyleRed = new ProgressBar.ProgressBarStyle();
 
-        textureRegion = textureAtlas.findRegion("graybar");
-
-        progressBarStyleRed.background = new TextureRegionDrawable(textureRegion);
+        progressBarStyleRed.background = NeonTheme.barTrack();
 
         progressBarStyleRed.background.setMinWidth(0);
         progressBarStyleRed.background.setMinHeight(0);
 
-        textureRegion = new TextureRegion(textureAtlas.findRegion("redbar").getTexture(),133,72,120,13);
-
-        TextureRegionDrawable textureRegionDrawable = new TextureRegionDrawable(textureRegion);
+        //Barra de vida del jefe: relleno magenta neón (vertical).
+        TextureRegionDrawable textureRegionDrawable = NeonTheme.pinkFill();
 
         textureRegionDrawable.setMinWidth(29);
         textureRegionDrawable.setMinHeight(239);
@@ -223,7 +227,11 @@ public class Hud {
         //Creamos las barras de vida y mana con las especificaciones anteriores.
         healthBarZero = new ProgressBar(0,239,20,true,progressBarStyleRed);
 
-        table.add(healthBarZero).expandY().padRight(30);
+        Table zeroFrame = new Table();
+        zeroFrame.setBackground(NeonTheme.barFrame());
+        zeroFrame.add(healthBarZero).size(29, 239).pad(3);
+
+        table.add(zeroFrame).padRight(30);
 
         stage.addActor(table);
     }

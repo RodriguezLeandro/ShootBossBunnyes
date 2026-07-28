@@ -1,4 +1,5 @@
 package Screen;
+import Tools.NeonTheme;
 
 import com.badlogic.gdx.Application;
 import com.badlogic.gdx.Game;
@@ -46,7 +47,7 @@ public class InitGameScreen implements Screen {
 
         Table table = new Table();
 
-        labelStyle = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
+        labelStyle = NeonTheme.menuStyle();
 
         nameGameLabel = new Label("Punch-Man",labelStyle);
         newGameLabel = new Label("New Game",labelStyle);
@@ -117,6 +118,7 @@ public class InitGameScreen implements Screen {
         table.setFillParent(true);
 
         nameGameLabel.setFontScale(3);
+        nameGameLabel.setStyle(NeonTheme.titleStyle());
 
         newGameLabel.setFontScale(2);
         controlsLabel.setFontScale(2);
@@ -144,7 +146,7 @@ public class InitGameScreen implements Screen {
 
         Table table = new Table();
 
-        labelStyle = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
+        labelStyle = NeonTheme.menuStyle();
 
         nameGameLabel = new Label("Geometry-Man",labelStyle);
         newGameLabel = new Label("New Game",labelStyle);
@@ -215,6 +217,7 @@ public class InitGameScreen implements Screen {
         table.setFillParent(true);
 
         nameGameLabel.setFontScale(3);
+        nameGameLabel.setStyle(NeonTheme.titleStyle());
 
         newGameLabel.setFontScale(2);
         controlsLabel.setFontScale(2);
@@ -238,10 +241,10 @@ public class InitGameScreen implements Screen {
 
     @Override
     public void render(float delta) {
-        Gdx.gl.glClearColor(0.51f, 0.51f, 0, 1);
+        Gdx.gl.glClearColor(0.043f, 0.008f, 0.129f, 1);
         Gdx.gl20.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        stage.draw();
+        NeonTheme.drawBackground(stage); stage.draw();
     }
 
     @Override
