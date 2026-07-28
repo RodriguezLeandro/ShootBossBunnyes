@@ -1,16 +1,16 @@
 package com.mygdx.megamangame.desktop;
 
-import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
-import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
+import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.mygdx.megamangame.MegamanMainClass;
 
 public class DesktopLauncher {
 	public static void main (String[] arg) {
-		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
+		Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
 
-		config.width = 800;
-		config.height = 600;
+		config.setTitle("ShootBossBunnyes");
+		config.setWindowedMode(800, 600);
 
-		new LwjglApplication(new MegamanMainClass(), config);
+		new Lwjgl3Application(new MegamanMainClass(), config);
 	}
 }

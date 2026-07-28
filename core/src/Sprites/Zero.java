@@ -45,12 +45,12 @@ public class Zero{
     private TextureRegion textureRegion;
 
 
-    private Animation zeroWalking;
-    private Animation zeroCrouching;
-    private Animation zeroGettingHit;
-    private Animation zeroJumping;
-    private Animation zeroHitting;
-    private Animation zeroDying;
+    private Animation<TextureRegion> zeroWalking;
+    private Animation<TextureRegion> zeroCrouching;
+    private Animation<TextureRegion> zeroGettingHit;
+    private Animation<TextureRegion> zeroJumping;
+    private Animation<TextureRegion> zeroHitting;
+    private Animation<TextureRegion> zeroDying;
 
     private float stateTimer;
     private float untouchableCount;
@@ -427,7 +427,7 @@ public class Zero{
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32, 1,32,64));
         }
         //Creamos la animacion y queda guardada en memoria.
-        zeroWalking = new Animation(0.1f,textureRegionFrames);
+        zeroWalking = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         //Liberamos el textureregion para poder utilizarlo nuevamente.
         textureRegionFrames.clear();
 
@@ -436,31 +436,31 @@ public class Zero{
         for (int i = 7; i < 10; i++){
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32, 1, 32, 64));
         }
-        zeroCrouching = new Animation(0.1f,textureRegionFrames);
+        zeroCrouching = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
         for (int i = 1; i < 3; i++){
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32, 65, 32, 64));
         }
-        zeroGettingHit = new Animation(0.1f,textureRegionFrames);
+        zeroGettingHit = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
         for (int i = 7; i < 10; i++){
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32, 65, 32, 64));
         }
-        zeroJumping = new Animation(0.1f,textureRegionFrames);
+        zeroJumping = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
         for (int i = 7; i < 10; i++){
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32 + 2, 129, 32, 64));
         }
-        zeroHitting = new Animation(0.1f,textureRegionFrames);
+        zeroHitting = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
         for (int i = 1; i < 3; i++) {
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(), i * 32 - 4, 321, 38, 64));
         }
-        zeroDying = new Animation(0.1f,textureRegionFrames);
+        zeroDying = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
     }
 

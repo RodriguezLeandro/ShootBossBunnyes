@@ -40,7 +40,7 @@ public class Boss2 {
     private TextureRegion boss2TextureStanding;
     private TextureRegion textureRegionBoss2;
 
-    private Animation attackAnimation;
+    private Animation<TextureRegion> attackAnimation;
 
     private Sprite sprite;
 
@@ -137,7 +137,7 @@ public class Boss2 {
             textureRegionsFrames.add(new TextureRegion(sprite.getTexture(),62 * i , 105 ,62 ,105));
         }
 
-        attackAnimation = new Animation(0.3f,textureRegionsFrames);
+        attackAnimation = new Animation<TextureRegion>(0.3f,textureRegionsFrames);
 
         textureRegionsFrames.clear();
 
