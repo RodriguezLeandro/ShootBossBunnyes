@@ -6,7 +6,7 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
-import Screen.InitGameScreen;
+import Screen.LoginPlayerScreen;
 
 public class MegamanMainClass extends Game {
 
@@ -52,8 +52,9 @@ public class MegamanMainClass extends Game {
 		assetManager.load("audio/fall_death.wav",Sound.class);
 		assetManager.finishLoading();
 
-		//Ponemos la pantalla principal del juego.
-		setScreen(new InitGameScreen(this));
+		//Ponemos la pantalla de login como pantalla inicial. Tras loguearse,
+		//LoginPlayerScreen hace setScreen(new InitGameScreen(...)) y sigue al menú.
+		setScreen(new LoginPlayerScreen(this));
 	}
 
 	@Override
