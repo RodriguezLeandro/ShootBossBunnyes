@@ -21,7 +21,7 @@ public class Bunny extends Enemy {
 
     private float stateTimer;
 
-    private Animation animationBunny;
+    private Animation<TextureRegion> animationBunny;
 
     public Bunny(MainGameScreen mainGameScreen, float positionX, float positionY, float width, float height){
 
@@ -61,7 +61,7 @@ public class Bunny extends Enemy {
                 }
             }
         }
-        animationBunny = new Animation(0.05f,textureRegionsFrames);
+        animationBunny = new Animation<TextureRegion>(0.05f,textureRegionsFrames);
 
         textureRegionsFrames.clear();
     }

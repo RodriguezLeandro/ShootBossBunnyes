@@ -22,7 +22,7 @@ public class Bat extends Enemy {
 
     private float stateTimer;
 
-    private Animation animationBat;
+    private Animation<TextureRegion> animationBat;
 
     public Bat(MainGameScreen mainGameScreen, float positionX, float positionY, float width, float height) {
         super(mainGameScreen, new Texture("batspritesheet.png"), positionX, positionY, width, height);
@@ -92,7 +92,7 @@ public class Bat extends Enemy {
                 textureRegionsFrames.add(new TextureRegion(sprite.getTexture(),j * 111, i * 96 , 111, 96));
             }
         }
-        animationBat = new Animation(0.05f,textureRegionsFrames);
+        animationBat = new Animation<TextureRegion>(0.05f,textureRegionsFrames);
 
         textureRegionsFrames.clear();
 

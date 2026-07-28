@@ -41,12 +41,12 @@ public class Megaman{
     private TextureRegion megamanSlashing;
     private TextureRegion megamanSliding;
 
-    private Animation megamanWalking;
-    private Animation megamanCrouching;
-    private Animation megamanGettingHit;
-    private Animation megamanJumping;
-    private Animation megamanHitting;
-    private Animation megamanDying;
+    private Animation<TextureRegion> megamanWalking;
+    private Animation<TextureRegion> megamanCrouching;
+    private Animation<TextureRegion> megamanGettingHit;
+    private Animation<TextureRegion> megamanJumping;
+    private Animation<TextureRegion> megamanHitting;
+    private Animation<TextureRegion> megamanDying;
 
     private float stateTimer;
     private float megamanDamageCuantity;
@@ -128,7 +128,7 @@ public class Megaman{
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32, 1,32,64));
         }
         //Creamos la animacion y queda guardada en memoria.
-        megamanWalking = new Animation(0.1f,textureRegionFrames);
+        megamanWalking = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         //Liberamos el textureregion para poder utilizarlo nuevamente.
         textureRegionFrames.clear();
 
@@ -137,32 +137,32 @@ public class Megaman{
         for (int i = 17; i < 20; i++){
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32, 1, 32, 64));
         }
-        megamanCrouching = new Animation(0.1f,textureRegionFrames);
+        megamanCrouching = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
         for (int i = 10; i < 13; i++){
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32, 68, 32, 64));
         }
-        megamanGettingHit = new Animation(0.1f,textureRegionFrames);
+        megamanGettingHit = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
         for (int i = 17; i < 20; i++){
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32, 68, 32, 64));
         }
-        megamanJumping = new Animation(0.1f,textureRegionFrames);
+        megamanJumping = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
         for (int i = 17; i < 20; i++){
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(),i * 32 + 4, 132, 32, 64));
         }
-        megamanHitting = new Animation(0.1f,textureRegionFrames);
+        megamanHitting = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
         for (int i = 11; i < 13; i++) {
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(), i * 32, 321, 38, 64));
             textureRegionFrames.add(new TextureRegion(sprite.getTexture(), i * 32, 321, 38, 64));
         }
-        megamanDying = new Animation(0.1f,textureRegionFrames);
+        megamanDying = new Animation<TextureRegion>(0.1f,textureRegionFrames);
         textureRegionFrames.clear();
 
     }

@@ -41,8 +41,8 @@ public class Boss1 {
     private TextureRegion boss1TextureStanding;
     private TextureRegion textureRegionBoss1;
 
-    private Animation jumpAnimation;
-    private Animation transformAnimation;
+    private Animation<TextureRegion> jumpAnimation;
+    private Animation<TextureRegion> transformAnimation;
 
     private Sprite sprite;
 
@@ -143,7 +143,7 @@ public class Boss1 {
             }
         }
 
-        jumpAnimation = new Animation(0.1f,textureRegionsFrames);
+        jumpAnimation = new Animation<TextureRegion>(0.1f,textureRegionsFrames);
 
         textureRegionsFrames.clear();
 
@@ -162,7 +162,7 @@ public class Boss1 {
             }
         }
 
-        transformAnimation = new Animation(0.5f,textureRegionsFrames);
+        transformAnimation = new Animation<TextureRegion>(0.5f,textureRegionsFrames);
 
         textureRegionsFrames.clear();
 
