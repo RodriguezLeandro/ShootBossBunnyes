@@ -14,8 +14,8 @@ import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -70,7 +70,6 @@ public class LoginPlayerScreen implements Screen {
 
         labelStyle = NeonTheme.menuStyle();
 
-        Skin skin = new Skin(Gdx.files.internal("uiskin.json"));
 
         preferences = Gdx.app.getPreferences("Login");
 
@@ -79,10 +78,9 @@ public class LoginPlayerScreen implements Screen {
 
             nombreJugadorActual = new Label("Welcome, please insert your name.",labelStyle);
 
-            nombreNuevoJugador = new TextField("",skin);
+            nombreNuevoJugador = new TextField("", NeonTheme.textFieldStyle());
 
-            actualizarJugador = new Button(skin);
-            actualizarJugador.add("Actualizar");
+            actualizarJugador = new TextButton("Actualizar", NeonTheme.textButtonStyle());
 
             table.top().padTop(100);
 
@@ -196,10 +194,9 @@ public class LoginPlayerScreen implements Screen {
             nombreJugadorActual = new Label("Nombre jugador actual : "+preferences.getString("LastPlayerThatPlayed"),labelStyle);
             nombreNuevoJugadorLabel = new Label("Insert your name : ",labelStyle);
 
-            nombreNuevoJugador = new TextField("",skin);
+            nombreNuevoJugador = new TextField("", NeonTheme.textFieldStyle());
 
-            actualizarJugador = new Button(skin);
-            actualizarJugador.add("Actualizar");
+            actualizarJugador = new TextButton("Actualizar", NeonTheme.textButtonStyle());
 
             table.top().padTop(100);
 

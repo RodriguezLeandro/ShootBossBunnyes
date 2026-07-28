@@ -9,6 +9,8 @@ import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.mygdx.megamangame.MegamanMainClass;
@@ -40,6 +42,9 @@ public class NeonTheme {
     private static Texture backgroundTex;
     private static Texture trackTex;
     private static Texture frameTex;
+    private static Texture panelTex;
+    private static Texture panelDownTex;
+    private static Texture selectionTex;
     private static Texture pinkTex;
     private static Texture cyanTex;
     private static Texture purpleTex;
@@ -243,5 +248,75 @@ public class NeonTheme {
     public static TextureRegionDrawable purpleFill() {
         if (purpleTex == null) purpleTex = solid(PURPLE);
         return new TextureRegionDrawable(new TextureRegion(purpleTex));
+    }
+
+    // ---------------------------------------------------------- Inputs / UI
+    private static Texture borderedPanel(Color fill, Color border) {
+        Pixmap p = new Pixmap(16, 16, Pixmap.Format.RGBA8888);
+        p.setBlending(Pixmap.Blending.SourceOver);
+        p.setColor(fill);
+        p.fill();
+        p.setColor(border);
+        p.fillRectangle(0, 0, 16, 2);
+        p.fillRectangle(0, 14, 16, 2);
+        p.fillRectangle(0, 0, 2, 16);
+        p.fillRectangle(14, 0, 2, 16);
+        Texture t = new Texture(p);
+        p.dispose();
+        return t;
+    }
+
+    /** Panel oscuro translúcido con borde cyan (fondo de textfields y botones). */
+    public static NinePatchDrawable panel() {
+        if (panelTex == null) {
+            panelTex = borderedPanel(new Color(0.06f, 0.02f, 0.13f, 0.88f),
+                new Color(CYAN.r, CYAN.g, CYAN.b, 0.9f));
+        }
+        return new NinePatchDrawable(new NinePatch(panelTex, 5, 5, 5, 5));
+    }
+
+    /** Variante "presionado": relleno un poco más claro y borde magenta. */
+    public static NinePatchDrawable panelDown() {
+        if (panelDownTex == null) {
+            panelDownTex = borderedPanel(new Color(0.16f, 0.05f, 0.24f, 0.95f),
+                new Color(PINK.r, PINK.g, PINK.b, 0.95f));
+        }
+        return new NinePatchDrawable(new NinePatch(panelDownTex, 5, 5, 5, 5));
+    }
+
+    /** Drawable de selección de texto (cyan translúcido). */
+    public static TextureRegionDrawable selection() {
+        if (selectionTex == null) {
+            Pixmap p = new Pixmap(4, 4, Pixmap.Format.RGBA8888);
+            p.setColor(CYAN.r, CYAN.g, CYAN.b, 0.35f);
+            p.fill();
+            selectionTex = new Texture(p);
+            p.dispose();
+        }
+        return new TextureRegionDrawable(new TextureRegion(selectionTex));
+    }
+
+    /** Estilo neón para campos de texto. */
+    public static TextField.TextFieldStyle textFieldStyle() {
+        TextField.TextFieldStyle s = new TextField.TextFieldStyle();
+        s.font = font();
+        s.fontColor = SOFT;
+        s.background = panel();
+        s.cursor = cyanFill();      // cursor cyan
+        s.selection = selection();
+        return s;
+    }
+
+    /** Estilo neón para botones con texto. */
+    public static TextButton.TextButtonStyle textButtonStyle() {
+        TextButton.TextButtonStyle s = new TextButton.TextButtonStyle();
+        s.font = font();
+        s.fontColor = CYAN;
+        s.downFontColor = PINK;
+        s.overFontColor = SOFT;
+        s.up = panel();
+        s.down = panelDown();
+        s.over = panelDown();
+        return s;
     }
 }
