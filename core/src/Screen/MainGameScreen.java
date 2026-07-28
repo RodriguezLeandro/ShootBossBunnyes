@@ -84,6 +84,10 @@ public abstract class MainGameScreen implements Screen {
     //Para saber el delta time.
     protected float deltaTime;
 
+    //Acumulador para pasos de fisica de duracion fija (independiente del framerate).
+    private float physicsAccumulator = 0f;
+    private static final float PHYSICS_STEP = 1 / 60f;
+
     //Booleano para sacarle vida al personaje progresivamente.
     protected boolean dañarPersonajeProgresivamente;
 
@@ -508,8 +512,15 @@ public abstract class MainGameScreen implements Screen {
             dañarMegamanPersonaje(getHealthDamage());
         }
 
-        //Le decimos al mundo que avanze, que efectue cambios en las fisicas.
-        world.step(1 / 60f, 6, 2);
+        //Le decimos al mundo que avance con pasos de duracion fija (1/60s), pero
+        //dando tantos pasos como haga falta segun el tiempo real transcurrido. Asi
+        //la fisica corre a la misma velocidad sin importar los FPS (antes, a 30 FPS
+        //el juego avanzaba a mitad de velocidad porque daba un solo paso por frame).
+        physicsAccumulator += Math.min(delta, 0.25f);
+        while (physicsAccumulator >= PHYSICS_STEP) {
+            world.step(PHYSICS_STEP, 6, 2);
+            physicsAccumulator -= PHYSICS_STEP;
+        }
 
         //Updateamos la posicion del sprite de nuestro personaje y luego la animacion.
         megaman.update(delta);

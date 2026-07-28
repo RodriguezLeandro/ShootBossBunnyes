@@ -1,4 +1,5 @@
 package Screen;
+import Tools.NeonTheme;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
@@ -78,7 +79,7 @@ public class LevelSelect implements Screen {
         fourthLevelWon= false;
         lastLevelWon = false;
 
-        labelStyle = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
+        labelStyle = NeonTheme.menuStyle();
 
         createHud();
 
@@ -89,7 +90,7 @@ public class LevelSelect implements Screen {
         table.top().left();
         table.setFillParent(true);
 
-        labelStyle = new Label.LabelStyle(new BitmapFont(), Color.WHITE);
+        labelStyle = NeonTheme.menuStyle();
 
         Label instructionToPlay = new Label("Touch the level you want to play",labelStyle);
         Label level1 = new Label("Level 1",labelStyle);
@@ -175,6 +176,7 @@ public class LevelSelect implements Screen {
         table.setFillParent(true);
 
         instructionToPlay.setFontScale(3);
+        instructionToPlay.setStyle(NeonTheme.titleStyle());
         level1.setFontScale(1.5f);
         level2.setFontScale(1.5f);
         level3.setFontScale(1.5f);
@@ -237,10 +239,10 @@ public class LevelSelect implements Screen {
 
     @Override
     public void render(float delta) {
-        Gdx.gl.glClearColor(0.51f, 0.51f, 0, 1);
+        Gdx.gl.glClearColor(0.043f, 0.008f, 0.129f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-        stage.draw();
+        NeonTheme.drawBackground(stage); stage.draw();
     }
 
     @Override
