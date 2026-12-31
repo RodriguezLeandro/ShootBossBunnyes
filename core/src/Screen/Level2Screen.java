@@ -10,7 +10,6 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.World;
 import com.mygdx.megamangame.MegamanMainClass;
 
-
 import java.util.ArrayList;
 
 import Sprites.Bat;
@@ -35,8 +34,6 @@ public class Level2Screen extends MainGameScreen {
 
     private ArrayList<Bat> arrayListBat;
 
-    private Integer arrayListBatSize;
-
     private float stateTimer;
 
     private Music music;
@@ -57,8 +54,6 @@ public class Level2Screen extends MainGameScreen {
         }
 
         boss1 = new Boss1(this);
-
-        arrayListBatSize = 0;
 
         worldCreator = new WorldCreator(this);
 
@@ -82,21 +77,15 @@ public class Level2Screen extends MainGameScreen {
 
         boss1.update(delta);
 
-        arrayListBatSize = arrayListBat.size();
-
-        for (int i = 0; i < arrayListBatSize; i ++){
-            if (arrayListBat.get(i).destroyBat){
-                arrayListBat.get(i).dispose();
-                arrayListBat.remove(i);
-                arrayListBatSize = arrayListBat.size();
-            }
-            else {
-                arrayListBat.get(i).update(delta);
-                if (arrayListBat.get(i).getPositionX() < megaman.body.getPosition().x + 500 / MegamanMainClass.PixelsPerMeters) {
-                    arrayListBat.get(i).body.setActive(true);
+        EntityFrame.tick(arrayListBat,
+            e -> e.destroyBat,
+            e -> e.dispose(),
+            e -> {
+                e.update(delta);
+                if (e.getPositionX() < megaman.body.getPosition().x + 500 / MegamanMainClass.PixelsPerMeters) {
+                    e.body.setActive(true);
                 }
-            }
-        }
+            });
 
         /*
         //Ya no dejamos que esto pase:
@@ -261,7 +250,6 @@ public class Level2Screen extends MainGameScreen {
     public World getWorld(){
         return world;
     }
-
 
     @Override
     public void dispose() {

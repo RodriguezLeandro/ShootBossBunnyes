@@ -32,9 +32,6 @@ public class Level1Screen extends MainGameScreen{
 
     private ArrayList<Bunny> arrayListBunny;
 
-    //Para controlar el numero de bunnys;
-    private Integer arrayListBunnySize;
-
     private WorldCreator worldCreator;
 
     public Level1Screen(MegamanMainClass game, LevelSelect levelSelect) {
@@ -53,8 +50,6 @@ public class Level1Screen extends MainGameScreen{
 
         //No lo queremos dañar ni bien arranca.
         dañarPersonajeProgresivamente = false;
-
-        arrayListBunnySize = 0;
 
         //Cambiamos la manera de poner la musica, al parecer no hay que utilizar el asset manager con los sonidos.
         //Sera una cuestion de duracion de tiempo del sonido? Probablemente.
@@ -84,24 +79,15 @@ public class Level1Screen extends MainGameScreen{
         //Updateamos la posicion del sprite del personaje enemigo y luego la animacion.
         zero.update(delta);
 
-        //Vemos cuantos objetos tiene el arraylist de bunny.
-        arrayListBunnySize = arrayListBunny.size();
-
-        //Updateamos los bunnys.
-        for (int i = 0; i < arrayListBunnySize; i++) {
-            //Si hay que destruirlo, lo destruimos, sino lo updateamos.
-            if (arrayListBunny.get(i).destroyBunny) {
-                arrayListBunny.get(i).dispose();
-                arrayListBunny.remove(i);
-                arrayListBunnySize = arrayListBunny.size();
-            } else {
-                arrayListBunny.get(i).update(delta);
-                //Si el enemigo esta cerca, lo despertamos, sino no.
-                if (arrayListBunny.get(i).getPositionX() < megaman.body.getPosition().x + 500 / MegamanMainClass.PixelsPerMeters) {
-                    arrayListBunny.get(i).body.setActive(true);
+        EntityFrame.tick(arrayListBunny,
+            e -> e.destroyBunny,
+            e -> e.dispose(),
+            e -> {
+                e.update(delta);
+                if (e.getPositionX() < megaman.body.getPosition().x + 500 / MegamanMainClass.PixelsPerMeters) {
+                    e.body.setActive(true);
                 }
-            }
-        }
+            });
 
         //Si estamos en la batalla final los movimientos de la camara son distintos.
         //Las restricciones son distintas tambien.

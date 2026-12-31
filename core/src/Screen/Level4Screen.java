@@ -39,15 +39,11 @@ public class Level4Screen extends MainGameScreen {
 
     private ArrayList<Asteroid> arrayListAsteroid;
 
-    private Integer arrayListAsteroidSize;
-
     private Boss2 boss2;
 
     private Boss1 boss1;
 
     private ArrayList<Bat> arrayListBat;
-
-    private Integer arrayListBatSize;
 
     private Music music;
 
@@ -55,9 +51,6 @@ public class Level4Screen extends MainGameScreen {
     private Zero zero;
 
     private ArrayList<Bunny> arrayListBunny;
-
-    //Para controlar el numero de bunnys;
-    private Integer arrayListBunnySize;
 
     private boolean jefesHanMuerto;
 
@@ -73,12 +66,6 @@ public class Level4Screen extends MainGameScreen {
         boss1 = new Boss1(this);
 
         boss2 = new Boss2(this);
-
-        arrayListBatSize = 0;
-
-        arrayListBunnySize = 0;
-
-        arrayListAsteroidSize = 0;
 
         if(MegamanMainClass.assetManager.isLoaded("audio/topman.mp3")) {
             music = MegamanMainClass.assetManager.get("audio/topman.mp3", Music.class);
@@ -109,7 +96,6 @@ public class Level4Screen extends MainGameScreen {
             boss1.setBoss1InFinalBattle(true);
             boss2.boss2InFinalBattle = true;
         }
-
 
         zero.update(delta);
         boss1.update(delta);
@@ -158,61 +144,38 @@ public class Level4Screen extends MainGameScreen {
             megaman.setState(Megaman.State.DYING);
         }
 
-        //Vemos cuantos objetos tiene el arraylist de bunny.
-        arrayListBunnySize = arrayListBunny.size();
-
-        //Updateamos los bunnys.
-        for (int i = 0; i < arrayListBunnySize; i++) {
-            //Si hay que destruirlo, lo destruimos, sino lo updateamos.
-            if (arrayListBunny.get(i).destroyBunny) {
-                arrayListBunny.get(i).dispose();
-                arrayListBunny.remove(i);
-                arrayListBunnySize = arrayListBunny.size();
-            } else {
-                arrayListBunny.get(i).update(delta);
-                //Si el enemigo esta cerca, lo despertamos, sino no.
-                if (arrayListBunny.get(i).getPositionX() < megaman.body.getPosition().x + 500 / MegamanMainClass.PixelsPerMeters) {
-                    arrayListBunny.get(i).body.setActive(true);
+        EntityFrame.tick(arrayListBunny,
+            e -> e.destroyBunny,
+            e -> e.dispose(),
+            e -> {
+                e.update(delta);
+                if (e.getPositionX() < megaman.body.getPosition().x + 500 / MegamanMainClass.PixelsPerMeters) {
+                    e.body.setActive(true);
                 }
-            }
-        }
+            });
 
-        arrayListBatSize = arrayListBat.size();
-
-        for (int i = 0; i < arrayListBatSize; i ++){
-            if (arrayListBat.get(i).destroyBat){
-                arrayListBat.get(i).dispose();
-                arrayListBat.remove(i);
-                arrayListBatSize = arrayListBat.size();
-            }
-            else {
-                arrayListBat.get(i).update(delta);
-                if (arrayListBat.get(i).getPositionX() < megaman.body.getPosition().x + 500 / MegamanMainClass.PixelsPerMeters) {
-                    arrayListBat.get(i).body.setActive(true);
+        EntityFrame.tick(arrayListBat,
+            e -> e.destroyBat,
+            e -> e.dispose(),
+            e -> {
+                e.update(delta);
+                if (e.getPositionX() < megaman.body.getPosition().x + 500 / MegamanMainClass.PixelsPerMeters) {
+                    e.body.setActive(true);
                 }
-            }
-        }
+            });
 
-        arrayListAsteroidSize = arrayListAsteroid.size();
-
-        for (int i = 0; i < arrayListAsteroidSize; i ++){
-
-            if (arrayListAsteroid.get(i).body.getPosition().y < 0){
-                arrayListAsteroid.get(i).setDestroyAsteroid();
-            }
-
-            if (arrayListAsteroid.get(i).destroyAsteroid()) {
-                arrayListAsteroid.get(i).dispose();
-                arrayListAsteroid.remove(i);
-                arrayListAsteroidSize = arrayListAsteroid.size();
-            } else {
-                arrayListAsteroid.get(i).update(delta);
-                //Si el enemigo esta cerca, lo despertamos, sino no.
-                if (arrayListAsteroid.get(i).getPositionX() < megaman.body.getPosition().x + 600 / MegamanMainClass.PixelsPerMeters) {
-                    arrayListAsteroid.get(i).body.setActive(true);
+        EntityFrame.tick(arrayListAsteroid,
+            e -> {
+                if (e.body.getPosition().y < 0) e.setDestroyAsteroid();
+                return e.destroyAsteroid();
+            },
+            e -> e.dispose(),
+            e -> {
+                e.update(delta);
+                if (e.getPositionX() < megaman.body.getPosition().x + 600 / MegamanMainClass.PixelsPerMeters) {
+                    e.body.setActive(true);
                 }
-            }
-        }
+            });
 
         //Si logramos vencer a los enemigos...
         if (jefesHanMuerto){
@@ -390,7 +353,6 @@ public class Level4Screen extends MainGameScreen {
         }
 
     }
-
 
     public void dispose() {
         tiledMap.dispose();

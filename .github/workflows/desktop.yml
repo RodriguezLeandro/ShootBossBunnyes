@@ -1,0 +1,20 @@
+name: Desktop
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Verify entity lifecycle
+        run: |
+          javac --release 8 -d "$RUNNER_TEMP" core/src/Screen/EntityFrame.java checks/EntityFrameCheck.java
+          java -cp "$RUNNER_TEMP" Screen.EntityFrameCheck
+      - run: ./gradlew --no-daemon :desktop:jar
+      - run: test -s desktop/build/libs/desktop-1.0.jar

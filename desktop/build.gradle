@@ -25,7 +25,7 @@ run {
 }
 
 jar {
-    archiveBaseName.set(appName)
+    archiveFileName.set('desktop-1.0.jar')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     dependsOn configurations.runtimeClasspath
     from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
@@ -33,10 +33,7 @@ jar {
     manifest {
         attributes 'Main-Class': project.mainClassName
     }
-    doLast {
-        // Exclude signed-jar signatures that break the fat jar
-        exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
-    }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
 }
 
 eclipse {

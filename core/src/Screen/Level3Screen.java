@@ -36,8 +36,6 @@ public class Level3Screen extends MainGameScreen {
 
     private ArrayList<Asteroid> arrayListAsteroid;
 
-    private Integer arrayListAsteroidSize;
-
     private Boss2 boss2;
 
     public Level3Screen(MegamanMainClass game, LevelSelect levelSelect) {
@@ -59,8 +57,6 @@ public class Level3Screen extends MainGameScreen {
         stateTimer = 0;
 
         arrayListAsteroid = worldCreator.getAsteroids();
-
-        arrayListAsteroidSize = 0;
 
         boss2 = new Boss2(this);
 
@@ -108,7 +104,6 @@ public class Level3Screen extends MainGameScreen {
             boss2.setBlackFireballAttack();
         }
 
-
         if (stageInFinalBattle && !finalHudActivated){
             hud.setGameIsInFinalStage();
             finalHudActivated = true;
@@ -155,26 +150,18 @@ public class Level3Screen extends MainGameScreen {
             boss2.boss2InFinalBattle = true;
         }
 
-        arrayListAsteroidSize = arrayListAsteroid.size();
-
-        for (int i = 0; i < arrayListAsteroidSize; i ++){
-
-            if (arrayListAsteroid.get(i).body.getPosition().y < 0){
-                arrayListAsteroid.get(i).setDestroyAsteroid();
-            }
-
-            if (arrayListAsteroid.get(i).destroyAsteroid()) {
-                arrayListAsteroid.get(i).dispose();
-                arrayListAsteroid.remove(i);
-                arrayListAsteroidSize = arrayListAsteroid.size();
-            } else {
-                arrayListAsteroid.get(i).update(delta);
-                //Si el enemigo esta cerca, lo despertamos, sino no.
-                if (arrayListAsteroid.get(i).getPositionX() < megaman.body.getPosition().x + 600 / MegamanMainClass.PixelsPerMeters) {
-                    arrayListAsteroid.get(i).body.setActive(true);
+        EntityFrame.tick(arrayListAsteroid,
+            e -> {
+                if (e.body.getPosition().y < 0) e.setDestroyAsteroid();
+                return e.destroyAsteroid();
+            },
+            e -> e.dispose(),
+            e -> {
+                e.update(delta);
+                if (e.getPositionX() < megaman.body.getPosition().x + 600 / MegamanMainClass.PixelsPerMeters) {
+                    e.body.setActive(true);
                 }
-            }
-        }
+            });
 
         //Si el personaje muere arrancamos el statetimer.
         if (personajeEstaMuerto){

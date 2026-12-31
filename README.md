@@ -1,90 +1,44 @@
 # ShootBossBunnyes
 
-Juego de plataformas y acción estilo Megaman: tenés que derrotar a todos los jefes.
-¡Es muy difícil! Rediseñado con una estética **neón synthwave**.
+Plataformas de acción para escritorio con cuatro niveles y combates contra jefes. El jugador puede saltar, deslizarse, disparar y alterar la gravedad.
 
-🎮 También disponible en Itch.io: https://leandrorodriguez.itch.io/shootbossbunnyes
+**Java · libGDX · Box2D · LWJGL3** · [Descargar en itch.io](https://leandrorodriguez.itch.io/shootbossbunnyes)
 
----
+## Dos decisiones del motor
 
-## Requisitos
+- **Física de paso fijo.** El [bucle de simulación](core/src/Screen/MainGameScreen.java#L516-L523) acumula el tiempo entre cuadros y ejecuta pasos de 1/60 s. Si un cuadro tarda 1/30 s, admite dos pasos de física. Se limita el tiempo acumulado tras una pausa.
+- **Ciclo de vida de los enemigos.** Al retirar dos objetos consecutivos por índice, el segundo podía quedar pendiente un cuadro. Los cuatro niveles usan [un iterador compartido](core/src/Screen/EntityFrame.java) para liberar recursos y procesar cada objeto en orden. [Prueba de regresión](checks/EntityFrameCheck.java).
 
-- **Java 17 o superior** (probado con JDK 25).
-- No hace falta instalar Gradle: el wrapper (`gradlew`) descarga la versión correcta solo (Gradle 9.1.0).
+## Ejecutar
 
-## Cómo correr el juego
-
-Desde la carpeta raíz del proyecto.
-
-**PowerShell / CMD (Windows):**
-
-```bash
-.\gradlew.bat :desktop:run
-```
-
-**Git Bash / Linux / macOS:**
+Con JDK 17 o superior y el wrapper de Gradle 9.1.0, ejecutar desde la raíz lo siguiente. En Windows reemplazá `./gradlew` por `.\gradlew.bat`.
 
 ```bash
 ./gradlew :desktop:run
 ```
 
-La primera vez tarda un poco más porque baja las dependencias; después arranca rápido.
-
-## Generar un `.jar` ejecutable
-
-Para armar un jar autocontenido (con todo adentro) que se pueda compartir o correr con doble clic:
+Para compilar un JAR autocontenido con el mismo nombre que el de la distribución de itch.io, ejecutá estos comandos. La descarga publicada puede corresponder a una versión anterior.
 
 ```bash
-.\gradlew.bat :desktop:jar
+./gradlew :desktop:jar
+java -jar desktop/build/libs/desktop-1.0.jar
 ```
 
-Queda en `desktop/build/libs/`. Se corre con:
+En macOS, el arranque directo del JAR requiere `java -XstartOnFirstThread -jar desktop/build/libs/desktop-1.0.jar`.
 
-```bash
-java -jar desktop/build/libs/MegamanLibgdx.jar
-```
+## Cómo jugar
 
-## Cómo se juega
-
-1. Arranca en la pantalla de **Login**: ingresá tu nombre y tocá **Actualizar**.
-2. En el menú de título elegí **New Game**.
-3. En la selección de nivel, tocá el nombre del nivel o la imagen del jefe para entrar.
-
-### Controles (Desktop)
+Ingresá un nombre y presioná **Actualizar**. Elegí **New Game** y seleccioná un nivel.
 
 | Tecla | Acción |
-|-------|--------|
-| `A` | Mover a la izquierda |
-| `D` | Mover a la derecha |
-| `W` | Saltar |
-| `Flecha derecha` | Disparar (fireball) |
-| `Flecha abajo` | Deslizarse (slide) |
-| `Flecha izquierda` | Agacharse |
-| `Flecha arriba` | Poder de gravedad |
+| --- | --- |
+| A / D | Moverse |
+| W | Saltar |
+| → | Disparar |
+| ↓ | Deslizarse |
+| ← | Agacharse |
+| ↑ | Activar el poder de gravedad |
 
-## Stack técnico
+## Estructura
 
-- **libGDX 1.14.2** — framework de juego.
-- **Backend LWJGL3** (desktop).
-- **Box2D** — física.
-- **Gradle 9.1.0** (via wrapper) — build.
-- Módulos: `core` (lógica del juego, compartida) y `desktop` (launcher LWJGL3).
-  El módulo `android` está en el repo pero excluido del build (requiere Android SDK).
-
-## Estructura del proyecto
-
-```
-core/       Lógica del juego (pantallas, sprites, física, HUD, tema visual)
-  src/Tools/NeonTheme.java   Sistema de diseño neón (fondo, paleta, HUD, inputs)
-desktop/    Launcher de escritorio (LWJGL3)
-android/    Módulo Android (sin uso actualmente) + carpeta de assets
-  assets/   Todos los recursos del juego (imágenes, audio, mapas, fuentes)
-```
-
-## Notas
-
-- Los `WARNING` de consola (`Unsupported JNI version`, `Unsafe`, `restricted method`)
-  son cosméticos: vienen de LWJGL 3.3.3 corriendo bajo Java 25 y no afectan el juego.
-- El juego apunta a **60 FPS** independientemente del refresco del monitor, y la física
-  corre a velocidad real a cualquier framerate.
-- Para cerrar el juego: cerrá la ventana o `Ctrl+C` en la consola.
+La lógica y las pantallas están en [core](core/src). El [lanzador de escritorio](desktop) carga los recursos desde [android/assets](android/assets). La compilación de escritorio no requiere Android SDK.
